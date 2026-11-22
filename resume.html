@@ -1,56 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head>  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume</title>
+    <title>Malak Makhlof</title>
+    <link rel="stylesheet" href="style.css"/>
+
+    <style>
+      .navbar {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 14px;
+      }
+      body {
+        background-color: #eaf3ff;
+      }
+      .navbar a {
+        text-decoration: none;
+        color: #000000;
+        font-weight: bold;
+      }
+
+      .navbar a:hover {
+        color: #156ed3;
+      }
+
+      /* Flexbox layout to push left and right items apart */
+      ul.horizontal-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Horizontal alignment` for items inside left and right groups */
+      .nav-left, .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 55px;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Button style applied directly to the anchor link with class nav-contact */
+      .navbar a.nav-contact {
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
+
+      /* Hover state changes background to blue and text to white */
+      .navbar a.nav-contact:hover {
+        background-color: #156ed3;
+        color: #ffffff;
+      }
+
+      hr.rounded {
+        border: 3px solid #156ed3;
+      }
+
+      .flex-container {
+        display: flex;
+        gap: 15px; 
+      }
+      .instagram.button {
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
+
+      .left-box {
+        width: 70%; 
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+
+      .right-box {
+        width: 30%;
+        border: 0px solid #000000;
+      }
+
+      .second-flex-container {
+       margin-top: 20px;
+        display: flex;
+        gap: 15px; 
+      }
+      .left-box2 {
+        width: 25%; 
+        border: 0px solid #000000;
+      }
+      .left-box22 {
+        width: 25%; 
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box2 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box22 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      h1  {
+        font-size: 2em;
+        color: #021934;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h2 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-left: 20px;
+        text-align: left;
+      }
+
+      h3 { 
+        font-size: 1.2em;
+        color: #021934;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h4 {
+        font-size: 1.0em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      h5 {
+        font-size: 1em;
+        color: #555555;
+        margin-top: 10px;
+        text-align: center;
+        effect: italic;
+      }
+      h6 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-right: 50px;
+        text-align: right;
+      }
+    
+    </style>
 </head>
- <style>
-      
-  ul.horizontal-flex {
-    display: flex;          /* Aligns items horizontally */
-    list-style-type: none;  /* Removes the default bullets */
-    margin: 10;
-    padding: 0;
-    gap: 100px;              /* Sets exact spacing between items */
-  }
-</style>
-<style>
-    hr.rounded {
-    border: 3px solid #156ed3; /* Black color */ }
-  .navbar {
-    background-color: #ffffff; /* Light gray background */
-    padding: 3px;              /* Padding around the navbar */
-  }
-
-  .navbar a {
-    text-decoration: none;      /* Removes underline from links */
-    color: #000000;             /* Bootstrap primary color for links */
-    font-weight: bold;          /* Makes the text bold */
-  }
-
-  .navbar a:hover {
-    color: #003369;             /* Darker shade on hover */
-  }
-</style>
-<head>  
-        <nav class="navbar">
-            <ul class="horizontal-flex"> 
-                <li><a href="index.html">Home</a></li>
-                 <li><a href="resume.html">Resume</a></li>
-                  <li><a href="linkedin.html">Linkedin</a></li>
-                   <li><a href="researchstatement.html">Research Statement</a></li>
-            </ul>
-        </nav>
-        <meta charset="utf=8">
-        <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
-        <title>Malak Makhlof</title>
-        <link rel="stylesheet" href="style.css"/>
-    </head>
-    <body>
-      <hr class="rounded"> 
-          <h1 id="title">Resume</h1>
 <body>
-<iframe src="Resume.2026.pdf" width="100%" height="600px"></iframe>
+    <nav class="navbar">
+        <ul class="horizontal-flex"> 
+          <ul class="nav-left">
+            <li><a href="index.html">Malak Makhlof</a></li> 
+          </ul>
+          <ul class="nav-right">
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="researchstatement.html">Research Statement</a></li>
+            <li><a href="contact.html" class="nav-contact">Contact</a></li>
+          </ul>
+        </ul>
+    </nav>
+
+    <hr class="rounded"> 
+
+    <h1 id="title">Resume</h1>
+    <iframe src="Malak_Makhlof.pdf" width="100%" height="600px"></iframe>
+
+
 </body>
 </html>

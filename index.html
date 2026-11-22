@@ -1,89 +1,276 @@
 <!DOCTYPE html>
-<html>
-    <style>
-      
-  ul.horizontal-flex {
-    display: flex;          /* Aligns items horizontally */
-    list-style-type: none;  /* Removes the default bullets */
-    margin: 10;
-    padding: 0;
-    gap: 100px;              /* Sets exact spacing between items */
-  }
-</style>
-<style>
-    hr.rounded {
-    border: 3px solid #156ed3; /* Black color */ }
-  .navbar {
-    background-color: #ffffff; /* Light gray background */
-    padding: 3px;              /* Padding around the navbar */
-  }
-
-  .navbar a {
-    text-decoration: none;      /* Removes underline from links */
-    color: #000000;             /* Bootstrap primary color for links */
-    font-weight: bold;          /* Makes the text bold */
-  }
-
-  .navbar a:hover {
-    color: #003369;             /* Darker shade on hover */
-  }
-</style>
+<html lang="en">
 <head>  
-        <nav class="navbar">
-            <ul class="horizontal-flex"> 
-                <li><a href="index.html">Home</a></li>
-                 <li><a href="resume.html">Resume</a></li>
-                  <li><a href="linkedin.html">Linkedin</a></li>
-                   <li><a href="researchstatement.html">Research Statement</a></li>
-                   <li><a href="template.html">Template</a></li>
-            </ul>
-        </nav>
-        <meta charset="utf=8">
-        <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
-        <title>Malak Makhlof</title>
-        <link rel="stylesheet" href="style.css"/>
-    </head>
-    <body>
-      <hr class="rounded"> 
-          <h1 id="title">Malak Makhlof</h1>
-        <h3 id="description">First Year Pre-Biomedical Engineering Student at the University of North Carolina at Chapel Hill</h3>
-        <img src="newuncbanner.jpg" alt="Malak Makhlof" width="100%" height="auto">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malak Makhlof</title>
+    <link rel="stylesheet" href="style.css"/>
 
-            <div class="flex-container">
-  <div class="left-box"> 
-    <img src="headshot.jpg" alt="Malak Makhlof" width="100%" height="auto">
-</div>
+    <style>
+      .navbar {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 14px;
+      }
+      body {
+        background-color: #eaf3ff;
+      }
+      .navbar a {
+        text-decoration: none;
+        color: #000000;
+        font-weight: bold;
+      }
 
-  <div class="right-box">
-    <h2>About Me</h2>
-    <p> Approximately 500 words: Include an image or avatar.
-• To receive full credit, ALL writing on the site must remain
-consistent with the class lessons from throughout the semester.
-Do NOT revert to high school style writing! If you do, your
-dossier will prove little help to you in the real world.
+      .navbar a:hover {
+        color: #156ed3;
+      }
 
-    </p>
-  </div>
-</div>
+      /* Flexbox layout to push left and right items apart */
+      ul.horizontal-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
 
-<style>
-  .flex-container {
-    display: flex;
-    gap: 15px; 
-  }
+      /* Horizontal alignment` for items inside left and right groups */
+      .nav-left, .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 55px;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
 
-  .left-box {
-    width: 30%; 
-    border: 1px solid #000000;
-  }
+      /* Button style applied directly to the anchor link with class nav-contact */
+      .navbar a.nav-contact {
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
 
-  .right-box {
-    flex: 70%;
-    border: 1px solid #000000;
-  }
-  
-</style>
+      /* Hover state changes background to blue and text to white */
+      .navbar a.nav-contact:hover {
+        background-color: #156ed3;
+        color: #ffffff;
+      }
 
-    </body>
+      hr.rounded {
+        border: 3px solid #156ed3;
+      }
+
+      .flex-container {
+        display: flex;
+        gap: 15px; 
+      }
+      .instagram-button { 
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
+
+      .left-box {
+        width: 40%; 
+      }
+
+      .right-box {
+        width: 60%;
+        padding: 12px;
+        border: 1px solid #000000;
+      }
+
+       .honors-left-box {
+         padding: 12px;
+        border: 1px solid #000000;
+        width: 70%; 
+      }
+
+      .honors-right-box {
+        width: 30%;
+       
+      }
+
+      .second-flex-container {
+       margin-top: 20px;
+        display: flex;
+        gap: 15px; 
+      }
+      .left-box2 {
+        width: 25%; 
+        border: 0px solid #000000;
+      }
+      .left-box22 {
+        width: 25%; 
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box2 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box22 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      h1  {
+        font-size: 2em;
+        color: #021934;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h2 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-left: 20px;
+        text-align: left;
+      }
+
+      h3 { 
+        font-size: 1.2em;
+        color: #021934;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h4 {
+        font-size: 1.0em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      h5 {
+        font-size: 1em;
+        color: #555555;
+        margin-top: 10px;
+        text-align: center;
+        font-style: italic;
+      }
+      h6 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-right: 50px;
+        text-align: right;
+      }
     
+      .press-btn {
+  display: inline-block;
+  text-align: center;
+  background-color: #5b96d2; /* Official LinkedIn Blue */
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="horizontal-flex"> 
+          <ul class="nav-left">
+            <li><a href="index.html">Malak Makhlof</a></li> 
+          </ul>
+          <ul class="nav-right">
+            <li><a href="template.html">6 7</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="researchstatement.html">Research Statement</a></li>
+            <li><a href="contact.html" class="nav-contact">Contact</a></li>
+          </ul>
+        </ul>
+    </nav>
+
+    <hr class="rounded"> 
+
+    <h1 id="title">Malak Makhlof</h1>
+    <h3 id="description">First Year Pre-Biomedical Engineering Student at the University of North Carolina at Chapel Hill</h3>
+    <img src="newuncbanner.jpg" alt="Malak Makhlof" width="100%" height="auto">
+    <h4> "It is so important to listen to the questions children have and reward them for the wondrous questions they ask"
+      <br> 
+    </h4>
+    <h5>    <em>  - May-Britt Moser </em>  
+</h5>
+<h2>About Me</h2>
+    <div class="flex-container">
+      <div class="left-box"> 
+                        <img src="Image.jpg" alt="Malak Makhlof" width="100%" height="auto">
+
+      </div>
+      <div class="right-box">
+                <p>My name is Malak Makhlof and I am a first year pre-biomedical engineering student at UNC Chapel Hill. Although my family currently lives in Cary, NC, I was born in Japan and primarily grew up in Copenhagen, Denmark. I am incredibly grateful to have been emerged in many unique cultures and environments, each providing me with a distinct framework by which I view the world. In particular, Copenhagen proffered 
+                </p>
+
+        
+      </div>
+    </div>
+
+<h2> Honors and Awards</h2>
+<div class="flex-container">
+      <div class="honors-left-box"> 
+        <p> In 2026, I was awarded the Coach Bob Pittard Scholarship, a four-year, $50,000 collegiate scholarship ($12,500/year) recognized for academic excellence, varsity athletic achievement, and campus/community leadership. Selected through a multi-stage nomination and interview process representing top student-athletes in Wake County, NC.
+        </p>        
+<press-button class="press-btn" onclick="window.open('https://wakeed.org/2026/06/03/wake-ed-partnership-awards-350000-in-scholarships-in-first-year-of-expanded-pittard-four-year-commitment/', '_blank')">Click to read full press release</press-button>
+
+      </div>
+      <div class="honors-right-box">
+                                <img src="pittard_pic.JPEG" alt="Malak Makhlof" width="100%" height="auto">
+        
+      </div>
+    </div>
+
+
+<h6>At UNC</h6>
+      <div class="second-flex-container">
+      <div class="left-box2"> 
+        <a href="https://www.instagram.com/p/Db7Qq6lOEeH/" target="_blank"> 
+                <img src="interviewscreenshot.PNG" alt="Malak Makhlof" width="100%" height="auto">
+        </a>
+
+      </div>
+      <div class="right-box22">
+                
+        <a href="https://www.instagram.com/p/Db7Qq6lOEeH/" target="_blank">
+            <img src="clickinsta.png" alt="Watch on Instagram" width="100%" height="auto">
+            </a>
+        <p>Dalal Azzam is a fifth year PhD Candidate in the Department of Biochemistry at Duke Univeristy. Her research focuses on ....</p>
+
+      </div>
+
+           <div class="left-box2"> 
+                <img src="Alumni Spotlight-3.png" alt="Malak Makhlof" width="100%" height="auto">
+
+      </div>
+      <div class="right-box22">
+        <img src="comingsoon.background.png" alt="Coming Soon" width="100%" height="auto">
+                <p>Interviewing dr. Suzanne.</p>
+
+        <div class="read-more-dr-suzanne">
+              <img src="instagramlogo-removebg-preview.png" alt="Watch on Instagram" width="100%" height="auto">
+             <h4>Click here to watch on Instagram</h4>
+
+      </div>
+    </div>
+</body>
 </html>

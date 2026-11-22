@@ -9,9 +9,12 @@
     <style>
       .navbar {
         background-color: #ffffff;
+        corner-radius: 8px;
         padding: 14px;
       }
-
+      body {
+        background-color: #eaf3ff;
+      }
       .navbar a {
         text-decoration: none;
         color: #000000;
@@ -19,26 +22,44 @@
       }
 
       .navbar a:hover {
-        color: #003369;
+        color: #156ed3;
       }
 
       /* Flexbox layout to push left and right items apart */
       ul.horizontal-flex {
         display: flex;
-        justify-content: space-between; /* Pushes nav-left to the left and nav-right to the right */
+        justify-content: space-between;
         align-items: center;
         list-style-type: none;
         margin: 0;
         padding: 0;
       }
 
-      /* Horizontal alignment for items inside left and right groups */
+      /* Horizontal alignment` for items inside left and right groups */
       .nav-left, .nav-right {
         display: flex;
-        gap: 55px; /* Adjust spacing between individual links */
+        align-items: center;
+        gap: 55px;
         list-style-type: none;
         margin: 0;
         padding: 0;
+      }
+
+      /* Button style applied directly to the anchor link with class nav-contact */
+      .navbar a.nav-contact {
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
+
+      /* Hover state changes background to blue and text to white */
+      .navbar a.nav-contact:hover {
+        background-color: #156ed3;
+        color: #ffffff;
       }
 
       hr.rounded {
@@ -49,47 +70,172 @@
         display: flex;
         gap: 15px; 
       }
+      .instagram.button {
+        display: inline-block;
+        border: 2px solid #156ed3;
+        border-radius: 8px;
+        padding: 8px 16px;
+        color: #156ed3;
+        background-color: transparent;
+        transition: all 0.3s ease;
+      }
 
       .left-box {
-        width: 30%; 
+        width: 70%; 
         border: 1px solid #000000;
+        padding: 12px;
       }
 
       .right-box {
-        flex: 70%;
-        border: 1px solid #000000;
+        width: 30%;
+        border: 0px solid #000000;
       }
+
+      .second-flex-container {
+       margin-top: 20px;
+        display: flex;
+        gap: 15px; 
+      }
+      .left-box2 {
+        width: 25%; 
+        border: 0px solid #000000;
+      }
+      .left-box22 {
+        width: 25%; 
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box2 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      .right-box22 {
+        width: 25%;
+        border: 1px solid #000000;
+        padding: 12px;
+      }
+      h1  {
+        font-size: 2em;
+        color: #021934;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h2 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-left: 20px;
+        text-align: left;
+      }
+
+      h3 { 
+        font-size: 1.2em;
+        color: #021934;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      h4 {
+        font-size: 1.0em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      h5 {
+        font-size: 1em;
+        color: #555555;
+        margin-top: 10px;
+        text-align: center;
+        effect: italic;
+      }
+      h6 {
+        font-size: 1.5em;
+        color: #333333;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-right: 50px;
+        text-align: right;
+      }
+    
     </style>
 </head>
 <body>
     <nav class="navbar">
         <ul class="horizontal-flex"> 
           <ul class="nav-left">
-            <li><a href="index.html">Home | Malak Makhlof</a></li> 
+            <li><a href="index.html">Malak Makhlof</a></li> 
           </ul>
           <ul class="nav-right">
             <li><a href="resume.html">Resume</a></li>
-            <li><a href="linkedin.html">Linkedin</a></li>
             <li><a href="researchstatement.html">Research Statement</a></li>
+            <li><a href="contact.html" class="nav-contact">Contact</a></li>
           </ul>
         </ul>
     </nav>
 
-    <hr class="rounded"> 
+    <div class="linkedin-card">
+  <img src="headshot.jpg" alt="Malak Makhlof" class="card-avatar">
+  <div class="card-info">
+    <h3>Malak Makhlof</h3>
+    <p>Pre-Biomedical Engineering Student at UNC Chapel Hill</p>
+    <a href="https://www.linkedin.com/in/malak-makhlof" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+      Connect on LinkedIn
+    </a>
+  </div>
+</div>
+<style>
+.linkedin-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 500px;
+  padding: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin: 40px auto;
+}
 
-    <h1 id="title">Malak Makhlof</h1>
-    <h3 id="description">First Year Pre-Biomedical Engineering Student at the University of North Carolina at Chapel Hill</h3>
-    <img src="newuncbanner.jpg" alt="Malak Makhlof" width="100%" height="auto">
+.card-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
-    <div class="flex-container">
-      <div class="left-box"> 
-        <img src="headshot.jpg" alt="Malak Makhlof" width="100%" height="auto">
-      </div>
+.card-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.25rem;
+  color: #111111;
+}
 
-      <div class="right-box">
-        <h2>About Me</h2>
-        <p>Approximately 500 words: Include an image or avatar.</p>
-      </div>
-    </div>
+.card-info p {
+  margin: 0 0 16px 0;
+  color: #555555;
+  font-size: 0.95rem;
+}
+
+.linkedin-btn {
+  display: inline-block;
+  background-color: #0a66c2; /* Official LinkedIn Blue */
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.linkedin-btn:hover {
+  background-color: #004182;
+}
+</style>
 </body>
 </html>
