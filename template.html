@@ -4,28 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Malak Makhlof</title>
-    <link rel="stylesheet" href="style.css"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for subtle modern touches -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-      .navbar {
-        background-color: #ffffff;
-        corner-radius: 8px;
-        padding: 14px;
+      /* --- Root CSS Variables --- */
+      :root {
+        --primary-blue: #156ed3;
+        --carolina-blue: #7bafd4;
+        --navy-dark: #021934;
+        --bg-color: #f4f7fb;
+        --card-bg: #ffffff;
+        --text-main: #2d3748;
+        --text-muted: #5a6a80;
+        --border-color: #e2e8f0;
+        --shadow-sm: 0 2px 4px rgba(2, 25, 52, 0.04);
+        --shadow-md: 0 8px 24px rgba(2, 25, 52, 0.08);
+        --shadow-lg: 0 16px 32px rgba(2, 25, 52, 0.12);
+        --radius: 14px;
+        --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
-        background-color: #eaf3ff;
-      }
-      .navbar a {
-        text-decoration: none;
-        color: #000000;
-        font-weight: bold;
-      }
-
-      .navbar a:hover {
-        color: #156ed3;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* Flexbox layout to push left and right items apart */
+      /* Container for page alignment */
+      .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* --- Modern Glassmorphism Navbar --- */
+      header.sticky-header {
+        position: sticky;
+        top: 16px;
+        z-index: 1000;
+        padding: 0 24px;
+        margin-bottom: 24px;
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: var(--radius);
+        padding: 14px 28px;
+        box-shadow: var(--shadow-md);
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+
       ul.horizontal-flex {
         display: flex;
         justify-content: space-between;
@@ -35,207 +82,457 @@
         padding: 0;
       }
 
-      /* Horizontal alignment` for items inside left and right groups */
       .nav-left, .nav-right {
         display: flex;
         align-items: center;
-        gap: 55px;
+        gap: 32px;
         list-style-type: none;
         margin: 0;
         padding: 0;
       }
 
-      /* Button style applied directly to the anchor link with class nav-contact */
+      .nav-left a.brand {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--navy-dark);
+      }
+
+      .navbar a {
+        text-decoration: none;
+        color: var(--navy-dark);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .navbar a:not(.nav-contact):hover {
+        color: var(--primary-blue);
+      }
+
+      /* Pill Button Style for Contact */
       .navbar a.nav-contact {
         display: inline-block;
-        border: 2px solid #156ed3;
-        border-radius: 8px;
-        padding: 8px 16px;
-        color: #156ed3;
+        border: 2px solid var(--primary-blue);
+        border-radius: 50px;
+        padding: 8px 22px;
+        color: var(--primary-blue);
         background-color: transparent;
-        transition: all 0.3s ease;
+        transition: var(--transition);
+        font-weight: 600;
       }
 
-      /* Hover state changes background to blue and text to white */
       .navbar a.nav-contact:hover {
-        background-color: #156ed3;
+        background-color: var(--primary-blue);
         color: #ffffff;
+        box-shadow: 0 4px 14px rgba(21, 110, 211, 0.3);
+        transform: translateY(-1px);
       }
 
+      /* Divider line modern style */
       hr.rounded {
-        border: 3px solid #156ed3;
+        border: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-blue), var(--carolina-blue));
+        border-radius: 4px;
+        margin: 30px auto;
+        max-width: 1140px;
+        width: calc(100% - 48px);
       }
 
-      .flex-container {
-        display: flex;
-        gap: 15px; 
-      }
-      .instagram.button {
-        display: inline-block;
-        border: 2px solid #156ed3;
-        border-radius: 8px;
-        padding: 8px 16px;
-        color: #156ed3;
-        background-color: transparent;
-        transition: all 0.3s ease;
+      /* --- Typography & Headings --- */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Outfit', sans-serif;
+        margin: 0;
+        line-height: 1.25;
       }
 
-      .left-box {
-        width: 70%; 
-        border: 1px solid #000000;
-        padding: 12px;
-      }
-
-      .right-box {
-        width: 30%;
-        border: 0px solid #000000;
-      }
-
-      .second-flex-container {
-       margin-top: 20px;
-        display: flex;
-        gap: 15px; 
-      }
-      .left-box2 {
-        width: 25%; 
-        border: 0px solid #000000;
-      }
-      .left-box22 {
-        width: 25%; 
-        border: 1px solid #000000;
-        padding: 12px;
-      }
-      .right-box2 {
-        width: 25%;
-        border: 1px solid #000000;
-        padding: 12px;
-      }
-      .right-box22 {
-        width: 25%;
-        border: 1px solid #000000;
-        padding: 12px;
-      }
-      h1  {
-        font-size: 2em;
-        color: #021934;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        text-align: center;
-      }
-      h2 {
-        font-size: 1.5em;
-        color: #333333;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        margin-left: 20px;
-        text-align: left;
-      }
-
-      h3 { 
-        font-size: 1.2em;
-        color: #021934;
+      h1#title {
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: var(--navy-dark);
         margin-top: 10px;
-        margin-bottom: 20px;
+        margin-bottom: 8px;
+        text-align: center;
+        letter-spacing: -0.03em;
+      }
+
+      h3#description { 
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--primary-blue);
+        margin-top: 4px;
+        margin-bottom: 28px;
         text-align: center;
       }
-      h4 {
-        font-size: 1.0em;
-        color: #333333;
-        margin-top: 20px;
+
+      h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--navy-dark);
+        margin-top: 48px;
         margin-bottom: 20px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      h2::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 24px;
+        background: var(--primary-blue);
+        border-radius: 4px;
+      }
+
+      h4 {
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--navy-dark);
+        margin-top: 24px;
+        margin-bottom: 6px;
         text-align: center;
+        font-style: italic;
       }
 
       h5 {
-        font-size: 1em;
-        color: #555555;
-        margin-top: 10px;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+        margin-bottom: 36px;
         text-align: center;
-        effect: italic;
+        font-style: normal;
+        font-weight: 600;
       }
+
       h6 {
-        font-size: 1.5em;
-        color: #333333;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        margin-right: 50px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--navy-dark);
+        margin-top: 40px;
+        margin-bottom: 16px;
         text-align: right;
+        padding-right: 8px;
       }
-    
+
+      p {
+        font-size: 1.025rem;
+        color: var(--text-main);
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+
+      /* --- Banner Styling --- */
+      .banner-wrapper {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 30px;
+      }
+
+      .banner-wrapper img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      /* --- Quote Box --- */
+      .quote-box {
+        background: var(--card-bg);
+        border-left: 4px solid var(--primary-blue);
+        padding: 24px 32px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        box-shadow: var(--shadow-sm);
+        margin: 28px 0 40px;
+      }
+
+      /* --- General Cards Layout (Responsive Grid / Flex) --- */
+      .flex-container {
+        display: flex;
+        gap: 24px; 
+        background: var(--card-bg);
+        padding: 24px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        align-items: center;
+      }
+
+      .flex-container:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
+
+      .left-box {
+        width: 40%; 
+        flex-shrink: 0;
+      }
+
+      .right-box {
+        width: 60%;
+        padding: 8px 12px;
+      }
+
+      .left-box img, .honors-right-box img {
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        object-fit: cover;
+      }
+
+      .honors-left-box {
+        padding: 8px 12px;
+        width: 70%; 
+      }
+
+      .honors-right-box {
+        width: 30%;
+        flex-shrink: 0;
+      }
+
+      /* Section Grid for 'At UNC' Cards */
+      .second-flex-container {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px; 
+      }
+
+      .left-box2 {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+
+      .left-box2:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .left-box2 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .right-box2 {
+        border-radius: var(--radius);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .right-box22 {
+        border-radius: var(--radius);
+        background: var(--card-bg);
+        border: 2px solid var(--navy-dark);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: var(--transition);
+      }
+
+      .right-box22:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      /* --- Buttons & Links --- */
+      .press-btn {
+        display: inline-block;
+        text-align: center;
+        background-color: var(--primary-blue);
+        color: #ffffff !important;
+        padding: 10px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: var(--transition);
+        box-shadow: 0 4px 10px rgba(21, 110, 211, 0.2);
+        margin-top: 12px;
+      }
+
+      .press-btn:hover {
+        background-color: var(--navy-dark);
+        color: #ffffff !important;
+        cursor: pointer;
+        box-shadow: 0 6px 14px rgba(2, 25, 52, 0.25);
+        transform: translateY(-2px);
+      }
+
+      .instagram-button { 
+        display: inline-block;
+        border: 2px solid var(--primary-blue);
+        border-radius: 50px;
+        padding: 8px 18px;
+        color: var(--primary-blue);
+        background-color: transparent;
+        transition: var(--transition);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .instagram-button:hover {
+        background-color: var(--primary-blue);
+        color: #ffffff;
+      }
+
+      /* Dynamic Footer */
+      footer {
+        text-align: center;
+        padding: 40px 0 20px;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* --- Responsive Breakpoints --- */
+      @media (max-width: 900px) {
+        .second-flex-container {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 12px 18px;
+        }
+
+        .nav-left, .nav-right {
+          gap: 16px;
+        }
+
+        .flex-container {
+          flex-direction: column;
+        }
+
+        .left-box, .right-box, .honors-left-box, .honors-right-box {
+          width: 100%;
+        }
+
+        .second-flex-container {
+          grid-template-columns: 1fr;
+        }
+
+        h1#title {
+          font-size: 2.1rem;
+        }
+
+        h6 {
+          text-align: left;
+        }
+      }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <ul class="horizontal-flex"> 
-          <ul class="nav-left">
-            <li><a href="index.html">Malak Makhlof</a></li> 
+
+    <!-- Fixed/Sticky Header Navigation -->
+    <header class="sticky-header">
+      <nav class="navbar">
+          <ul class="horizontal-flex"> 
+            <ul class="nav-left">
+              <li><a href="index.html" class="brand">Malak Makhlof</a></li> 
+            </ul>
+            <ul class="nav-right">
+              <li><a href="template.html">6 7</a></li>
+              <li><a href="resume.html">Resume</a></li>
+              <li><a href="researchstatement.html">Research Statement</a></li>
+              <li><a href="contact.html" class="nav-contact">Contact</a></li>
+            </ul>
           </ul>
-          <ul class="nav-right">
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="researchstatement.html">Research Statement</a></li>
-            <li><a href="contact.html" class="nav-contact">Contact</a></li>
-          </ul>
-        </ul>
-    </nav>
+      </nav>
+    </header>
 
-    <div class="linkedin-card">
-  <img src="headshot.jpg" alt="Malak Makhlof" class="card-avatar">
-  <div class="card-info">
-    <h3>Malak Makhlof</h3>
-    <p>Pre-Biomedical Engineering Student at UNC Chapel Hill</p>
-    <a href="https://www.linkedin.com/in/malak-makhlof" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-      Connect on LinkedIn
-    </a>
-  </div>
-</div>
-<style>
-.linkedin-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  max-width: 500px;
-  padding: 24px;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  margin: 40px auto;
-}
+    <div class="container">
+      <hr class="rounded"> 
 
-.card-avatar {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  object-fit: cover;
-}
+      <h1 id="title">Malak Makhlof</h1>
+      <h3 id="description">First Year Pre-Biomedical Engineering Student at the University of North Carolina at Chapel Hill</h3>
+      
+      <div class="banner-wrapper">
+        <img src="newuncbanner.jpg" alt="Malak Makhlof" width="100%" height="auto">
+      </div>
 
-.card-info h3 {
-  margin: 0 0 6px 0;
-  font-size: 1.25rem;
-  color: #111111;
-}
+      <div class="quote-box">
+        <h4>"It is so important to listen to the questions children have and reward them for the wondrous questions they ask"</h4>
+        <h5><em>- May-Britt Moser</em></h5>
+      </div>
 
-.card-info p {
-  margin: 0 0 16px 0;
-  color: #555555;
-  font-size: 0.95rem;
-}
+      <h2>About Me</h2>
+      <div class="flex-container">
+        <div class="left-box"> 
+          <img src="image.jpg" alt="Malak Makhlof" width="100%" height="auto">
+        </div>
+        <div class="right-box">
+          <p>My name is Malak Makhlof and I am a first year pre-biomedical engineering student at UNC Chapel Hill. Although my family currently lives in Cary, NC, I was born in Japan and primarily grew up in Copenhagen, Denmark. I am incredibly grateful to have been emerged in many unique cultures and environments, each providing me with a distinct framework by which I view the world. In particular, Copenhagen proffered</p>
+        </div>
+      </div>
 
-.linkedin-btn {
-  display: inline-block;
-  background-color: #0a66c2; /* Official LinkedIn Blue */
-  color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 20px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: background-color 0.2s ease;
-}
+      <h2>Honors and Awards</h2>
+      <div class="flex-container">
+        <div class="honors-left-box"> 
+          <p>In 2026, I was awarded the Coach Bob Pittard Scholarship, a prestigious four-year, $50,000 collegiate scholarship, recognizing exceptional Wake County Student-Athletes for academic excellence, varsity athletic achievement, and campus/community leadership. I was selected as one of four recipients in the Class of 2030 cohort through a multi-stage nomination and interview process representing top student-athletes in Wake County, NC.</p>        
+          <a class="press-btn" href="https://wakeed.org/2026/06/03/wake-ed-partnership-awards-350000-in-scholarships-in-first-year-of-expanded-pittard-four-year-commitment/" target="_blank">
+            Read full press release
+          </a>
+        </div>
+        <div class="honors-right-box">
+          <img src="pittard_pic.JPEG" alt="Malak Makhlof" width="100%" height="auto">
+        </div>
+      </div>
 
-.linkedin-btn:hover {
-  background-color: #004182;
-}
-</style>
+      <h2>At UNC</h2>
+      <div class="second-flex-container">
+        <div class="left-box2"> 
+          <a href="https://www.instagram.com/p/Db7Qq6lOEeH/" target="_blank"> 
+            <img src="cropped_dalal.jpg" alt="Malak Makhlof">
+          </a>
+        </div>
+        
+        <div class="right-box22">
+          
+          <p>Dalal Azzam is a fifth year PhD Candidate in the Department of Biochemistry at Duke Univeristy. Her research focuses on DNA mismatch pairs and their implications in genetic disorders.</p>
+          <a class="press-btn" href="https://www.instagram.com/p/Db7Qq6lOEeH/" target="_blank">
+            Watch the full interview on Instagram       
+          </a>  
+        </div>
+
+        <div class="left-box2"> 
+          <img src="cropped_dr.jpg" alt="Malak Makhlof">
+        </div>
+
+        <div class="right-box22">
+          <p>
+            <strong>Interview Coming Soon!</strong><br><br>
+            After her little brother was murdered in a 2015 hate crime, Suzanne committed to honoring their memory through her work in community service and advocacy.
+          </p>
+          <img src="interviewselfie.PNG" alt="Interviewing Dr. Barakat" width="100%" height="auto" style="transform: rotate(180deg); margin-top: 5px; border-radius: 8px;">
+          <br><br>
+          <div class="read-more-dr-suzanne">
+            <a class="press-btn" href="https://www.med.unc.edu/md/2026/10/13/qa-with-suzanne-barakat-md-13-recipient-of-2026-early-career-achievement-award/" target="_blank">
+              Read more about Dr. Suzanne Barakat
+            </a>  
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p> Malak Makhlof • UNC Chapel Hill Pre-Biomedical Engineering</p>
+      </footer>
+    </div>
 </body>
 </html>
